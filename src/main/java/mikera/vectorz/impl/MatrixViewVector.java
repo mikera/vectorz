@@ -1,7 +1,5 @@
 package mikera.vectorz.impl;
 
-import java.util.List;
-
 import mikera.matrixx.AMatrix;
 import mikera.matrixx.impl.IFastRows;
 import mikera.vectorz.AVector;
@@ -84,11 +82,6 @@ public class MatrixViewVector extends AMatrixViewVector {
 	@Override 
 	public void getElements(double[] data, int offset) {
 		source.getElements(data,offset);
-	}
-	
-	@Override 
-	public List<Double> asElementList() {
-		return source.asElementList();
 	}
 	
 	@Override

@@ -1,5 +1,7 @@
 package mikera.matrixx;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -368,6 +370,7 @@ public class TestMatrices {
 	}
 	
 	private void doVectorTest(AMatrix m) {
+		assertEquals(m.toVector().toList(),m.asElementList());
 		m=m.clone();
 		AVector v=m.asVector();
 		assertEquals(v,m.toVector());
@@ -763,6 +766,12 @@ public class TestMatrices {
 		doGenericTests(BlockDiagonalMatrix.create(IdentityMatrix.create(2),Matrixx.createRandomSquareMatrix(2)));
 	}
 	
+	@Test public void testIdentityElementList() {
+		List<Double> elements=IdentityMatrix.create(2).asElementList();
+		assertEquals(List.of(1.0,0.0,0.0,1.0),elements);
+		assertThrows(UnsupportedOperationException.class,()->elements.set(0,2.0));
+	}
+
 	@Test public void g_DiagonalMatrix() {	
 		doGenericTests(DiagonalMatrix.create(Vectorz.createUniformRandomVector(5)));
 	}
